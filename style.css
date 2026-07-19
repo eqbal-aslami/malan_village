@@ -1,0 +1,82 @@
+
+
+@import url('https://v1.fontapi.ir/css/Vazir');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazir', Tahoma, sans-serif;
+}
+
+body {
+    background-color: #fefefe;
+    color: #334155;
+}
+
+img{
+    border-radius: 20px;
+}
+
+.main-header {
+    background-color: #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.horizontal-menu {
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    -ms-overflow-style: none;  
+    scrollbar-width: none;  
+}
+
+.horizontal-menu::-webkit-scrollbar {
+    display: none;
+}
+
+/* لیست آیتم‌ها */
+.horizontal-menu ul {
+    list-style: none;
+    display: flex; 
+    padding: 0 15px;
+}
+
+.content{
+
+    margin-right: 20px;
+
+}
+
+.horizontal-menu li a {
+    display: block;
+    padding: 11px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    border-bottom: 3px solid transparent; 
+}
+
+/* افکت جذاب هاور و خط زیرین برای صفحه فعال */
+.horizontal-menu li a:hover,
+.horizontal-menu li a.active {
+    color: #38bdf8;
+    background-color: #1e293b;
+    border-bottom: 3px solid #38bdf8; 
+}
+
+.horizontal-menu .menu-icon {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 1rem;
+    vertical-align: middle;
+    line-height: 1;
+    color: inherit;
+}
