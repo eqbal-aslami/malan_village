@@ -37,5 +37,331 @@
         </ul>
     </nav>
 </header>
+
+<!-- بخش گالری تصاویر -->
+<section class="gallery-section">
+    <div class="gallery-container">
+        <h2 class="gallery-title" > گالری عکس ها و ویدیو های قریه تاریخی مالان</h2>
+        <p class="gallery-subtitle">برای مشاهده تصاویر هر بخش، روی دسته بندی مورد نظر کلیک کنید.</p>
+
+        <!-- دکمه‌های فیلتر و دسته‌بندی -->
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">همه تصاویر</button>
+            <button class="filter-btn" data-filter="old">گذر زمان</button>
+            <button class="filter-btn" data-filter="nature">طبیعت و مناظر</button>
+            <button class="filter-btn" data-filter="culture">فرهنگ و آداب و رسوم</button>
+        </div>
+
+        <!-- شبکه تصاویر گالری -->
+        <div class="gallery-grid">
+            <!--   - دسته قدیمی -->
+            <div class="gallery-item" data-category="old">
+                <img src="./gallery/a.jpg" alt="جمعی از بزرگان قریه در سال ۱۳۵۰">
+                <div class="item-overlay">
+                    <span>بزرگان قریه  </span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="old">
+                <img src="./gallery/b.jpg" alt="جمعی از بزرگان قریه در سال ۱۳۵۰">
+                <div class="item-overlay">
+                    <span>بزرگان قریه </span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="old">
+                <img src="./gallery/c.jpg" alt="جمعی از بزرگان قریه در سال ۱۳۵۰">
+                <div class="item-overlay">
+                    <span>بزرگان قریه </span>
+                </div>
+            </div>
+
+            <!--  ۲ - دسته طبیعت -->
+            <div class="gallery-item" data-category="nature">
+                <img src="./nature/1.jpg" alt="نمای پاییزی باغات قریه">
+                <div class="item-overlay">
+                    <span>باغ های زیبای مالان</span>
+                </div>
+            </div>
+             <div class="gallery-item" data-category="nature">
+                <img src="./nature/2.jpg" alt="نمای پاییزی باغات قریه">
+                <div class="item-overlay">
+                    <span>نمای پاییزی باغات</span>
+                </div>
+            </div>
+
+            <!--  ۳ - دسته فرهنگ -->
+            <div class="gallery-item" data-category="culture">
+                <img src="./culture/1.jpg" alt="مراسم پخت نان محلی">
+                <div class="item-overlay">
+                    <span>مراسم پخت نان محلی</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-category="culture">
+                <img src="./culture/2.jpg" alt="مراسم پخت نان محلی">
+                <div class="item-overlay">
+                    <span>مراسم پخت نان محلی</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- بخش لایت‌باکس (پنجره بزرگنمایی عکس) -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <button class="lightbox-nav prev" id="lightbox-prev">&#10094;</button>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav next" id="lightbox-next">&#10095;</button>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+
+<!-- استایل‌های CSS گالری (ترجیحاً در فایل CSS یا تگ <style> قرار دهید) -->
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --accent-color: #16a085;
+        --text-color: #333;
+    }
+    
+    .gallery-section {
+        padding: 60px 20px;
+        background-color: #f9f9f9;
+        font-family: 'Tahoma', 'Vazir', sans-serif;
+        direction: rtl;
+    }
+
+    .gallery-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .gallery-title {
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .gallery-subtitle {
+        text-align: center;
+        color: #7f8c8d;
+        margin-bottom: 40px;
+    }
+
+    /* دکمه‌های دسته‌بندی */
+    .gallery-filters {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        background-color: #fff;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+        background-color: var(--primary-color);
+        color: #fff;
+    }
+
+    /* شبکه تصاویر */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        cursor: pointer;
+        aspect-ratio: 3/2;
+        transition: transform 0.3s ease;
+        background: #f3f3f3;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-5px);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+        filter: contrast(0.95) saturate(0.95);
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+
+    /* افکت روی عکس */
+    .item-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(20, 20, 20, 0.95), rgba(20, 20, 20, 0.75));
+        color: #ffffff;
+        padding: 12px 14px;
+        text-align: center;
+        opacity: 1;
+        font-weight: 600;
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+        border-top: none;
+    }
+
+    /* استایل لایت‌باکس */
+    .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .lightbox-content {
+        max-width: 85%;
+        max-height: 75%;
+        border-radius: 5px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .lightbox-caption {
+        color: #fff;
+        margin-top: 15px;
+        font-size: 1.2rem;
+        text-align: center;
+        font-family: sans-serif;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: #fff;
+        font-size: 40px;
+        cursor: pointer;
+    }
+
+    .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.1);
+        color: white;
+        border: none;
+        padding: 15px;
+        font-size: 24px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background 0.2s;
+    }
+
+    .lightbox-nav:hover {
+        background: rgba(255,255,255,0.3);
+    }
+
+    .lightbox-nav.prev { right: 30px; }
+    .lightbox-nav.next { left: 30px; }
+</style>
+
+<!-- کدهای جاوااسکریپت گالری (انتهای بادی قبل از تگ </body> قرار دهید) -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const filters = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+        
+        let visibleImages = [];
+        let currentIndex = 0;
+
+        // عملیات فیلتر کردن تصاویر
+        filters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                filters.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                items.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                updateVisibleImages();
+            });
+        });
+
+        function updateVisibleImages() {
+            visibleImages = Array.from(items).filter(item => item.style.display !== 'none');
+        }
+        updateVisibleImages();
+
+        // باز کردن لایت‌باکس
+        items.forEach(item => {
+            item.addEventListener('click', function() {
+                currentIndex = visibleImages.indexOf(this);
+                showImage(currentIndex);
+                lightbox.style.display = 'flex';
+            });
+        });
+
+        function showImage(index) {
+            if (index < 0 || index >= visibleImages.length) return;
+            const imgTarget = visibleImages[index].querySelector('img');
+            lightboxImg.src = imgTarget.src;
+            lightboxCaption.textContent = imgTarget.alt;
+            currentIndex = index;
+        }
+
+        // دکمه‌های بعدی و قبلی
+        prevBtn.addEventListener('click', () => {
+            let index = currentIndex - 1;
+            if (index < 0) index = visibleImages.length - 1;
+            showImage(index);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            let index = currentIndex + 1;
+            if (index >= visibleImages.length) index = 0;
+            showImage(index);
+        });
+
+        // بستن لایت‌باکس
+        closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) lightbox.style.display = 'none';
+        });
+    });
+</script>
+
 </body>
 </html>
